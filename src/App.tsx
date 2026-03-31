@@ -18,6 +18,7 @@ import { Product, CartItem } from './types';
 import { motion, AnimatePresence } from 'motion/react';
 import { PRODUCTS } from './constants';
 import { UserProvider } from './services/UserContext';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 export default function App() {
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -220,8 +221,8 @@ export default function App() {
 
         {showGlobalUI && <Footer />}
         <CookieBanner />
+        <SpeedInsights />
       </div>
     </UserProvider>
   );
 }
-
