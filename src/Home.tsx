@@ -22,7 +22,7 @@ export const HomePage = ({ onAddToCart, onNavigate }: { onAddToCart: (p: Product
       <div className="scanline pointer-events-none fixed inset-0 z-[100]" />
 
       {/* Hero Section with Parallax */}
-      <section ref={targetRef} className="relative h-[90vh] overflow-hidden flex items-center justify-center">
+      <section ref={targetRef} className="relative h-[80vh] md:h-[90vh] overflow-hidden flex items-center justify-center">
         <motion.div 
           style={{ scale }}
           className="absolute inset-0 z-0"
@@ -30,60 +30,60 @@ export const HomePage = ({ onAddToCart, onNavigate }: { onAddToCart: (p: Product
           <img 
             src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=1920&h=1080" 
             alt="Atelier Atmosphere" 
-            className="w-full h-full object-cover grayscale brightness-[0.4] contrast-[1.2]"
+            className="w-full h-full object-cover grayscale brightness-[0.3] md:brightness-[0.35] contrast-[1.2]"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-bg/20 to-brand-bg" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-bg/10 to-brand-bg" />
         </motion.div>
 
         <motion.div 
           style={{ opacity, y }}
-          className="relative z-10 text-center px-6 pt-8"
+          className="relative z-10 text-center px-6 pt-16 md:pt-8"
         >
-          <span className="font-mono text-[8px] uppercase tracking-[0.6em] opacity-40 mb-6 block">
+          <span className="font-mono text-[7px] md:text-[8px] uppercase tracking-[0.6em] opacity-40 mb-6 md:mb-6 block">
             ESTABLISHED IN SILENCE
           </span>
-          <div className="w-full max-w-2xl mx-auto mb-10">
+          <div className="w-full max-w-[280px] sm:max-w-md md:max-w-2xl mx-auto mb-10 md:mb-10">
             <MarqueeBanner />
           </div>
-          <h1 className="text-[10vw] md:text-[8vw] lg:text-[6.5rem] font-black tracking-tighter leading-none mb-8">
+          <h1 className="text-[18vw] md:text-[10vw] lg:text-[8vw] xl:text-[7.5rem] font-black tracking-tighter leading-[0.75] md:leading-[0.8] mb-8 md:mb-8 uppercase">
             <GlitchText text="MATTER" />
           </h1>
-          <div className="flex flex-col items-center gap-6">
-            <p className="font-serif italic text-xl md:text-3xl opacity-90 max-w-xl mx-auto leading-tight">
+          <div className="flex flex-col items-center gap-6 md:gap-6">
+            <p className="font-serif italic text-xl sm:text-2xl md:text-3xl lg:text-4xl opacity-90 max-w-xl mx-auto leading-tight px-4">
               The physical manifestation of a core that values permanence.
             </p>
-            <div className="w-[1px] h-24 bg-brand-ink/40 animate-pulse mt-6" />
+            <div className="w-[1px] h-12 md:h-24 bg-brand-ink/40 animate-pulse mt-6" />
           </div>
         </motion.div>
       </section>
 
       {/* Manifesto Section - Typography Heavy */}
-      <section className="py-20 border-y border-brand-border relative overflow-hidden">
-      <div className="container mx-auto px-6 max-w-7xl">
+      <section className="py-20 md:py-32 border-y border-brand-border relative overflow-hidden">
+      <div className="container mx-auto px-4 md:px-6 max-w-7xl">
           <SectionHeader 
             number="01"
             title="THE MANIFESTO"
             subtitle="WE DO NOT CREATE. WE OBSERVE."
           />
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mt-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-16 lg:gap-24 items-start mt-12 md:mt-24">
             <div className="lg:col-span-8">
-              <h2 className="text-4xl md:text-5xl lg:text-[5vw] xl:text-[4.5rem] font-black tracking-tighter mb-10 leading-[0.85] uppercase">
+              <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-[6vw] xl:text-[5.5rem] font-black tracking-tighter mb-8 md:mb-16 leading-[0.85] md:leading-[0.8] uppercase">
                 THE OBJECT <br />
                 EXISTS BEFORE <br />
                 <span className="italic font-light text-brand-muted">THE HAND MOVES.</span>
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                <div className="space-y-4 text-lg text-brand-muted font-light leading-tight">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
+                <div className="space-y-4 md:space-y-6 text-lg md:text-2xl text-brand-muted font-light leading-tight">
                   <p className="font-serif italic">
                     "Our role is merely to remove the noise that surrounds it."
                   </p>
-                  <p className="text-[10px] font-mono uppercase tracking-widest opacity-60">
+                  <p className="text-[8px] md:text-[10px] font-mono uppercase tracking-[0.4em] opacity-50">
                     Series 01 // The Gesture
                   </p>
                 </div>
-                <div className="space-y-6 text-base text-brand-muted/60 font-mono uppercase tracking-widest leading-relaxed">
+                <div className="space-y-6 md:space-y-8 text-xs md:text-base text-brand-muted/60 font-mono uppercase tracking-[0.3em] leading-relaxed">
                   <p>
                     In a world of constant signaling, we choose the essential. Our objects are not meant to be seen, but to be felt.
                   </p>
@@ -93,23 +93,23 @@ export const HomePage = ({ onAddToCart, onNavigate }: { onAddToCart: (p: Product
                 </div>
               </div>
             </div>
-            <div className="lg:col-span-4 space-y-16">
-              <div className="aspect-[3/4] bg-brand-ink overflow-hidden border border-brand-border group">
+            <div className="lg:col-span-4 space-y-16 lg:pt-12">
+              <div className="aspect-[3/4] bg-brand-ink overflow-hidden border border-brand-border/30 group shadow-2xl">
                 <img 
                   src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=800&h=1000" 
                   alt="Crafting Process" 
-                  className="w-full h-full object-cover grayscale brightness-[0.8] group-hover:scale-110 transition-transform duration-1000"
+                  className="w-full h-full object-cover grayscale brightness-[0.7] group-hover:scale-110 transition-transform duration-1000"
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <div className="border-l border-brand-border pl-8 py-6 space-y-8">
-                <div className="space-y-2">
-                  <span className="font-mono text-[9px] uppercase tracking-widest opacity-60">Core Philosophy</span>
-                  <p className="text-xl font-black tracking-tighter uppercase">Absolute Discretion</p>
+              <div className="border-l border-brand-border pl-10 py-8 space-y-10">
+                <div className="space-y-3">
+                  <span className="font-mono text-[8px] md:text-[9px] uppercase tracking-[0.5em] opacity-40">Core Philosophy</span>
+                  <p className="text-2xl font-black tracking-tighter uppercase italic font-serif">Absolute Discretion</p>
                 </div>
-                <div className="space-y-2">
-                  <span className="font-mono text-[9px] uppercase tracking-widest opacity-60">Methodology</span>
-                  <p className="text-xl font-black tracking-tighter uppercase">Silent Utility</p>
+                <div className="space-y-3">
+                  <span className="font-mono text-[8px] md:text-[9px] uppercase tracking-[0.5em] opacity-40">Methodology</span>
+                  <p className="text-2xl font-black tracking-tighter uppercase italic font-serif">Silent Utility</p>
                 </div>
               </div>
             </div>

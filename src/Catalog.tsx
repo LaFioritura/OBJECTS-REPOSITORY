@@ -28,17 +28,17 @@ export const CatalogPage = ({ onAddToCart, onSelectProduct }: { onAddToCart: (p:
             />
           </motion.div>
           
-          <div className="flex flex-wrap gap-8 items-center">
-            <div className="flex items-center gap-4 mr-8 opacity-40 hover:opacity-100 transition-opacity cursor-pointer group">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-6 md:gap-8 items-start sm:items-center w-full md:w-auto">
+            <div className="flex items-center gap-4 opacity-40 hover:opacity-100 transition-opacity cursor-pointer group">
               <Search size={14} className="group-hover:scale-110 transition-transform" />
               <span className="font-mono text-[10px] uppercase tracking-widest">Search</span>
             </div>
-            <div className="flex flex-wrap gap-6">
+            <div className="flex flex-wrap gap-3 md:gap-6">
               {categories.map(cat => (
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`font-mono text-[10px] uppercase tracking-widest transition-all relative py-2 px-4 rounded-full border ${activeCategory === cat ? 'bg-brand-ink text-brand-bg border-brand-ink' : 'opacity-40 hover:opacity-100 border-transparent hover:border-brand-border'}`}
+                  className={`font-mono text-[9px] md:text-[10px] uppercase tracking-widest transition-all relative py-2 px-4 md:px-6 rounded-full border ${activeCategory === cat ? 'bg-brand-ink text-brand-bg border-brand-ink' : 'opacity-40 hover:opacity-100 border-brand-border/20 hover:border-brand-border'}`}
                 >
                   {cat}
                 </button>
@@ -47,7 +47,7 @@ export const CatalogPage = ({ onAddToCart, onSelectProduct }: { onAddToCart: (p:
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
           {filteredProducts.map((product, idx) => (
             <motion.div 
               key={product.id} 

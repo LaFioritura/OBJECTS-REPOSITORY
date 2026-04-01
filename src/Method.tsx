@@ -17,42 +17,42 @@ export const MethodPage = () => {
           animate={{ opacity: 1, y: 0 }}
           className="max-w-6xl mx-auto"
         >
-          <div className="flex items-end gap-8 mb-32">
-            <h1 className="text-9xl font-black tracking-tighter leading-none">
+          <div className="flex flex-col sm:flex-row items-start sm:items-end gap-6 sm:gap-8 mb-16 sm:mb-32">
+            <h1 className="text-6xl sm:text-9xl font-black tracking-tighter leading-none">
               <GlitchText text="METHOD" />
             </h1>
-            <div className="flex-1 h-[1px] bg-brand-border mb-4" />
+            <div className="flex-1 h-[1px] bg-brand-border mb-4 hidden sm:block" />
             <span className="font-mono text-[10px] uppercase tracking-[0.5em] opacity-30 mb-4">SYSTEM_LOGS // V.01</span>
           </div>
           
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-32">
-            <div className="space-y-32">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-32">
+            <div className="space-y-16 lg:space-y-32">
               <section className="relative group">
-                <div className="absolute -left-12 top-0 text-brand-muted font-mono text-xs opacity-20 group-hover:opacity-100 transition-opacity">01</div>
-                <h2 className="text-4xl mb-12 font-black tracking-tighter uppercase flex items-center gap-4">
+                <div className="absolute -left-6 sm:-left-12 top-0 text-brand-muted font-mono text-xs opacity-20 group-hover:opacity-100 transition-opacity">01</div>
+                <h2 className="text-3xl sm:text-4xl mb-8 sm:mb-12 font-black tracking-tighter uppercase flex items-center gap-4">
                   <Shield size={24} strokeWidth={1} /> REJECTION
                 </h2>
-                <p className="text-3xl leading-tight font-light italic text-brand-muted">
+                <p className="text-2xl sm:text-3xl leading-tight font-light italic text-brand-muted">
                   Rejection of noise. Rejection of visibility. We operate in the void. Artifacts without logos. Structure is the only identity.
                 </p>
               </section>
 
               <section className="relative group">
-                <div className="absolute -left-12 top-0 text-brand-muted font-mono text-xs opacity-20 group-hover:opacity-100 transition-opacity">02</div>
-                <h2 className="text-4xl mb-12 font-black tracking-tighter uppercase flex items-center gap-4">
+                <div className="absolute -left-6 sm:-left-12 top-0 text-brand-muted font-mono text-xs opacity-20 group-hover:opacity-100 transition-opacity">02</div>
+                <h2 className="text-3xl sm:text-4xl mb-8 sm:mb-12 font-black tracking-tighter uppercase flex items-center gap-4">
                   <Cpu size={24} strokeWidth={1} /> SYNTHESIS
                 </h2>
-                <p className="text-3xl leading-tight font-light italic text-brand-muted">
+                <p className="text-2xl sm:text-3xl leading-tight font-light italic text-brand-muted">
                   Biological form meets industrial precision. Materials for friction: polymers, alloys, technical membranes. A new equilibrium.
                 </p>
               </section>
 
               <section className="relative group">
-                <div className="absolute -left-12 top-0 text-brand-muted font-mono text-xs opacity-20 group-hover:opacity-100 transition-opacity">03</div>
-                <h2 className="text-4xl mb-12 font-black tracking-tighter uppercase flex items-center gap-4">
+                <div className="absolute -left-6 sm:-left-12 top-0 text-brand-muted font-mono text-xs opacity-20 group-hover:opacity-100 transition-opacity">03</div>
+                <h2 className="text-3xl sm:text-4xl mb-8 sm:mb-12 font-black tracking-tighter uppercase flex items-center gap-4">
                   <Layers size={24} strokeWidth={1} /> STRATA
                 </h2>
-                <p className="text-3xl leading-tight font-light italic text-brand-muted">
+                <p className="text-2xl sm:text-3xl leading-tight font-light italic text-brand-muted">
                   Understanding through refusal. Secret dialogue between artifact and user. OBJECTS are not products; they are extractions.
                 </p>
               </section>

@@ -35,71 +35,73 @@ export const ProfilePage: React.FC<ProfileProps> = ({ onNavigate }) => {
     <div className="min-h-screen bg-brand-bg pt-16 pb-16">
       <div className="container mx-auto px-6 max-w-6xl">
         {/* Profile Header */}
-        <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 border-b border-brand-border pb-8">
-          <div className="space-y-3">
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 bg-brand-ink text-brand-bg flex items-center justify-center rounded-full">
-                <User size={32} />
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-12 border-b border-brand-border pb-12">
+          <div className="space-y-6 w-full md:w-auto">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 bg-brand-ink text-brand-bg flex items-center justify-center rounded-full shadow-2xl">
+                <User size={40} />
               </div>
-              <div>
-                <span className="label-mono opacity-40 uppercase tracking-[0.2em] text-[10px]">Client Status</span>
-                <h1 className="text-3xl md:text-4xl font-black tracking-tighter uppercase leading-none">{user.name}</h1>
-                <div className="flex items-center gap-4 pt-1">
-                  <div className="flex items-center gap-1.5">
-                    <Shield size={10} className="text-brand-muted" />
-                    <span className="label-mono opacity-70 uppercase text-[9px]">{user.tier} MEMBER</span>
+              <div className="space-y-2">
+                <span className="label-mono opacity-40 uppercase tracking-[0.3em] text-[10px] sm:text-xs">Client Status</span>
+                <h1 className="text-4xl sm:text-6xl font-black tracking-tighter uppercase leading-none">{user.name}</h1>
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <div className="flex items-center gap-2 px-3 py-1 border border-brand-ink/20 rounded-full">
+                    <Shield size={12} className="text-brand-ink" />
+                    <span className="label-mono font-bold uppercase text-[10px] tracking-widest">{user.tier} MEMBER</span>
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <Globe size={10} className="text-brand-muted" />
-                    <span className="label-mono opacity-70 uppercase text-[9px]">SINCE {user.joinedDate}</span>
+                  <div className="flex items-center gap-2 px-3 py-1 border border-brand-border rounded-full">
+                    <Globe size={12} className="text-brand-muted" />
+                    <span className="label-mono opacity-60 uppercase text-[10px] tracking-widest">SINCE {user.joinedDate}</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto items-center">
+          <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto items-stretch sm:items-center">
             {onNavigate && (
               <button 
                 onClick={() => onNavigate('access')}
-                className="flex items-center gap-2 px-3 py-1.5 border border-brand-border hover:border-brand-ink transition-all rounded-full group bg-white/[0.02] mr-4"
+                className="flex items-center justify-center gap-3 px-6 py-3 border border-brand-border hover:border-brand-ink transition-all rounded-full group bg-white/[0.02] sm:mr-4"
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-brand-ink animate-pulse" />
-                <span className="font-mono text-[9px] uppercase tracking-widest opacity-70 group-hover:opacity-100">Demo Entry</span>
+                <div className="w-2 h-2 rounded-full bg-brand-ink animate-pulse" />
+                <span className="font-mono text-[10px] uppercase tracking-widest opacity-70 group-hover:opacity-100">Demo Entry</span>
               </button>
             )}
-            <div className="flex gap-3 w-full sm:w-auto">
-              <div className="p-4 border border-brand-border bg-white/[0.02] text-right flex-1 md:min-w-[140px]">
-                <span className="label-mono block mb-1 opacity-40 uppercase tracking-widest text-[8px]">Acquisitions</span>
-                <span className="text-2xl font-black tracking-tighter">{user.purchaseHistory.length}</span>
+            <div className="flex gap-4 w-full sm:w-auto">
+              <div className="p-5 sm:p-6 border border-brand-border bg-white/[0.02] text-right flex-1 md:min-w-[160px]">
+                <span className="label-mono block mb-2 opacity-40 uppercase tracking-widest text-[9px]">Acquisitions</span>
+                <span className="text-3xl font-black tracking-tighter">{user.purchaseHistory.length}</span>
               </div>
-              <div className="p-4 border border-brand-border bg-white/[0.02] text-right flex-1 md:min-w-[140px]">
-                <span className="label-mono block mb-1 opacity-40 uppercase tracking-widest text-[8px]">Privileges</span>
-                <span className="text-2xl font-black tracking-tighter">{user.points}</span>
+              <div className="p-5 sm:p-6 border border-brand-border bg-white/[0.02] text-right flex-1 md:min-w-[160px]">
+                <span className="label-mono block mb-2 opacity-40 uppercase tracking-widest text-[9px]">Privileges</span>
+                <span className="text-3xl font-black tracking-tighter">{user.points}</span>
               </div>
             </div>
           </div>
         </header>
 
         {/* Navigation */}
-        <nav className="flex gap-8 mb-8 border-b border-brand-border">
-          {[
-            { id: 'overview', label: 'Overview' },
-            { id: 'acquisitions', label: 'Acquisitions' },
-            { id: 'privileges', label: 'Privileges' }
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`pb-3 font-mono text-[10px] uppercase tracking-[0.2em] transition-all relative ${
-                activeTab === tab.id ? 'text-brand-ink font-bold' : 'text-brand-muted opacity-60 hover:opacity-100'
-              }`}
-            >
-              {tab.label}
-              {activeTab === tab.id && (
-                <motion.div layoutId="profileTab" className="absolute bottom-0 left-0 w-full h-[1px] bg-brand-ink" />
-              )}
-            </button>
-          ))}
+        <nav className="flex gap-8 mb-12 border-b border-brand-border overflow-x-auto scrollbar-hide -mx-6 px-6 sm:mx-0 sm:px-0">
+          <div className="flex gap-8 min-w-max">
+            {[
+              { id: 'overview', label: 'Overview' },
+              { id: 'acquisitions', label: 'Acquisitions' },
+              { id: 'privileges', label: 'Privileges' }
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
+                className={`pb-4 font-mono text-[11px] uppercase tracking-[0.3em] transition-all relative ${
+                  activeTab === tab.id ? 'text-brand-ink font-bold' : 'text-brand-muted opacity-60 hover:opacity-100'
+                }`}
+              >
+                {tab.label}
+                {activeTab === tab.id && (
+                  <motion.div layoutId="profileTab" className="absolute bottom-0 left-0 w-full h-0.5 bg-brand-ink" />
+                )}
+              </button>
+            ))}
+          </div>
         </nav>
 
         {/* Content */}
@@ -114,23 +116,23 @@ export const ProfilePage: React.FC<ProfileProps> = ({ onNavigate }) => {
             >
               <div className="lg:col-span-2 space-y-6">
                 {/* Membership Progress */}
-                <div className="p-8 border border-brand-border bg-white/[0.02] space-y-6">
+                <div className="p-8 sm:p-12 border border-brand-border bg-white/[0.02] space-y-8 sm:space-y-12">
                   <div className="flex justify-between items-end">
-                    <div className="space-y-1">
-                      <span className="label-mono opacity-40 uppercase tracking-widest text-[9px]">Tier Progress</span>
-                      <h3 className="text-xl font-black uppercase tracking-tight">Next Level: MATTER</h3>
+                    <div className="space-y-2">
+                      <span className="label-mono opacity-40 uppercase tracking-widest text-[10px]">Tier Progress</span>
+                      <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">Next Level: MATTER</h3>
                     </div>
-                    <span className="font-mono text-[10px] opacity-60">750 / 1000 PTS</span>
+                    <span className="font-mono text-[11px] opacity-60">750 / 1000 PTS</span>
                   </div>
-                  <div className="h-1 bg-brand-border relative overflow-hidden">
+                  <div className="h-1.5 bg-brand-border relative overflow-hidden">
                     <motion.div 
                       initial={{ width: 0 }}
                       animate={{ width: '75%' }}
-                      transition={{ duration: 1, ease: "easeOut" }}
+                      transition={{ duration: 1.5, ease: "easeOut" }}
                       className="absolute top-0 left-0 h-full bg-brand-ink"
                     />
                   </div>
-                  <p className="text-[10px] opacity-40 uppercase tracking-widest leading-relaxed">
+                  <p className="text-[11px] opacity-40 uppercase tracking-widest leading-relaxed max-w-md">
                     Acquire 250 more points to unlock the Matter tier and gain access to the private archive.
                   </p>
                 </div>
@@ -218,29 +220,60 @@ export const ProfilePage: React.FC<ProfileProps> = ({ onNavigate }) => {
               exit={{ opacity: 0, x: -20 }}
               className="space-y-6"
             >
-              <div className="border border-brand-border bg-white/[0.01] overflow-x-auto custom-scrollbar">
-                <div className="min-w-[600px]">
-                  <div className="grid grid-cols-4 p-4 border-b border-brand-border label-mono uppercase opacity-40 text-[8px]">
-                    <div>Reference</div>
-                    <div>Date</div>
-                    <div>Status</div>
-                    <div className="text-right">Value</div>
-                  </div>
-                  <div className="divide-y divide-brand-border">
-                    {user.purchaseHistory.map((purchase) => (
-                      <div key={purchase.id} className="grid grid-cols-4 p-6 items-center hover:bg-white/[0.02] transition-colors">
-                        <div className="text-[11px] font-black uppercase tracking-tight">{purchase.id}</div>
-                        <div className="font-mono text-[10px] opacity-60">{purchase.date}</div>
-                        <div>
-                          <span className="px-2 py-0.5 border border-brand-border font-mono text-[7px] uppercase tracking-widest opacity-60">
-                            {purchase.status}
-                          </span>
-                        </div>
-                        <div className="text-right text-[11px] font-bold">€{purchase.total.toLocaleString()}</div>
-                      </div>
-                    ))}
-                  </div>
+              {/* Desktop Table View */}
+              <div className="hidden md:block border border-brand-border bg-white/[0.01] overflow-hidden">
+                <div className="grid grid-cols-4 p-4 border-b border-brand-border label-mono uppercase opacity-40 text-[8px]">
+                  <div>Reference</div>
+                  <div>Date</div>
+                  <div>Status</div>
+                  <div className="text-right">Value</div>
                 </div>
+                <div className="divide-y divide-brand-border">
+                  {user.purchaseHistory.map((purchase) => (
+                    <div key={purchase.id} className="grid grid-cols-4 p-6 items-center hover:bg-white/[0.02] transition-colors">
+                      <div className="text-[11px] font-black uppercase tracking-tight">{purchase.id}</div>
+                      <div className="font-mono text-[10px] opacity-60">{purchase.date}</div>
+                      <div>
+                        <span className="px-2 py-0.5 border border-brand-border font-mono text-[7px] uppercase tracking-widest opacity-60">
+                          {purchase.status}
+                        </span>
+                      </div>
+                      <div className="text-right text-[11px] font-bold">€{purchase.total.toLocaleString()}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Mobile Card View */}
+              <div className="md:hidden space-y-4">
+                {user.purchaseHistory.map((purchase) => (
+                  <div key={purchase.id} className="p-6 border border-brand-border bg-white/[0.02] space-y-4">
+                    <div className="flex justify-between items-start">
+                      <div className="space-y-1">
+                        <span className="label-mono opacity-40 uppercase tracking-widest text-[8px]">Reference</span>
+                        <p className="text-sm font-black uppercase tracking-tight">{purchase.id}</p>
+                      </div>
+                      <span className="px-2 py-0.5 border border-brand-border font-mono text-[7px] uppercase tracking-widest opacity-60">
+                        {purchase.status}
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-end pt-4 border-t border-brand-border/10">
+                      <div className="space-y-1">
+                        <span className="label-mono opacity-40 uppercase tracking-widest text-[8px]">Date</span>
+                        <p className="font-mono text-[10px] opacity-60">{purchase.date}</p>
+                      </div>
+                      <div className="text-right space-y-1">
+                        <span className="label-mono opacity-40 uppercase tracking-widest text-[8px]">Value</span>
+                        <p className="text-sm font-bold">€{purchase.total.toLocaleString()}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                {user.purchaseHistory.length === 0 && (
+                  <div className="py-20 text-center border border-brand-border border-dashed">
+                    <p className="font-mono text-[10px] uppercase tracking-widest opacity-40">No acquisitions recorded.</p>
+                  </div>
+                )}
               </div>
             </motion.div>
           )}

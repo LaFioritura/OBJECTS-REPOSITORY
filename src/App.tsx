@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import { Header, Footer, CookieBanner, CustomCursor, CartDrawer } from './components/UI';
+import { AIChat } from './components/AIChat';
 import { HomePage } from './Home';
 import { MethodPage } from './Method';
 import { CatalogPage } from './Catalog';
@@ -220,6 +221,7 @@ export default function App() {
 
         {showGlobalUI && <Footer />}
         <CookieBanner />
+        <AIChat />
       </div>
     </UserProvider>
   );

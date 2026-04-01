@@ -93,46 +93,46 @@ export const Header = ({ cartCount, onNavigate, onOpenCart }: { cartCount: numbe
 
   return (
     <>
-      <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-700 ${scrolled ? 'py-2 bg-brand-bg/80 backdrop-blur-xl border-b border-brand-border' : 'py-4'}`}>
-        <div className="container mx-auto px-6 max-w-7xl flex justify-between items-center">
-          <div className="flex-1 flex items-center gap-4 md:gap-6">
+      <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-700 ${scrolled ? 'py-2 bg-brand-bg/90 backdrop-blur-2xl border-b border-brand-border' : 'py-3 md:py-6'}`}>
+        <div className="container mx-auto px-4 md:px-6 max-w-7xl flex justify-between items-center">
+          <div className="flex-1 flex items-center gap-3 md:gap-6">
             <button 
               onClick={() => onNavigate('access')}
-              className="flex items-center gap-2 px-3 py-1.5 border border-brand-border hover:border-brand-ink transition-all rounded-full group bg-white/[0.02]"
+              className="flex items-center gap-2 px-2.5 py-1 md:px-3 md:py-1.5 border border-brand-border hover:border-brand-ink transition-all rounded-full group bg-white/[0.02]"
             >
               <div className="w-1 h-1 rounded-full bg-brand-ink animate-pulse" />
-              <span className="font-mono text-[9px] md:text-[10px] uppercase tracking-widest opacity-70 group-hover:opacity-100">Demo Entry</span>
+              <span className="font-mono text-[8px] md:text-[10px] uppercase tracking-widest opacity-70 group-hover:opacity-100">Demo</span>
             </button>
-            <button onClick={() => setIsMenuOpen(true)} className="flex items-center gap-3 md:gap-4 group">
+            <button onClick={() => setIsMenuOpen(true)} className="flex items-center gap-2 md:gap-4 group">
               <div className="flex flex-col gap-1 md:gap-1.5">
-                <div className="w-4 md:w-5 h-[1px] bg-brand-ink origin-left group-hover:scale-x-125 transition-transform duration-500" />
+                <div className="w-3.5 md:w-5 h-[1px] bg-brand-ink origin-left group-hover:scale-x-125 transition-transform duration-500" />
                 <div className="w-2 md:w-3 h-[1px] bg-brand-ink origin-left group-hover:scale-x-150 transition-transform duration-500" />
               </div>
-              <span className="nav-link opacity-100 font-mono text-[10px] md:text-[11px] uppercase tracking-widest">Menu</span>
+              <span className="nav-link opacity-100 font-mono text-[9px] md:text-[11px] uppercase tracking-widest">Menu</span>
             </button>
           </div>
 
-          <button onClick={() => handleNav('home')} className="font-display text-sm md:text-lg tracking-[0.4em] uppercase font-black group shrink-0 pl-[0.4em]">
+          <button onClick={() => handleNav('home')} className="font-display text-xs md:text-lg tracking-[0.4em] uppercase font-black group shrink-0 pl-[0.4em]">
             <GlitchText text="OBJECTS" />
           </button>
 
-          <div className="flex-1 flex items-center justify-end gap-3 md:gap-5">
+          <div className="flex-1 flex items-center justify-end gap-2.5 md:gap-5">
             <button onClick={() => handleNav('profile')} className="relative group flex items-center gap-2">
               <span className="nav-link hidden lg:block font-mono text-[10px] uppercase tracking-widest">{user ? user.name : 'Account'}</span>
-              <div className="relative">
-                <UserIcon size={14} className="md:w-3.5 md:h-3.5 group-hover:scale-110 transition-transform duration-500" />
+              <div className="relative p-1">
+                <UserIcon size={14} className="md:w-4 md:h-4 group-hover:scale-110 transition-transform duration-500" />
                 {user && (
-                  <span className="absolute -top-0.5 -right-0.5 w-1 h-1 bg-brand-ink rounded-full" />
+                  <span className="absolute top-0 right-0 w-1 h-1 bg-brand-ink rounded-full" />
                 )}
               </div>
             </button>
 
             <button onClick={onOpenCart} className="relative group flex items-center gap-2">
               <span className="nav-link hidden lg:block font-mono text-[10px] uppercase tracking-widest">Cart</span>
-              <div className="relative">
-                <ShoppingBag size={14} className="md:w-3.5 md:h-3.5 group-hover:scale-110 transition-transform duration-500" />
+              <div className="relative p-1">
+                <ShoppingBag size={14} className="md:w-4 md:h-4 group-hover:scale-110 transition-transform duration-500" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 w-2.5 h-2.5 bg-brand-ink text-brand-bg text-[7px] flex items-center justify-center rounded-full font-bold">
+                  <span className="absolute -top-1 -right-1 w-3 h-3 md:w-3.5 md:h-3.5 bg-brand-ink text-brand-bg text-[6px] md:text-[7px] flex items-center justify-center rounded-full font-bold">
                     {cartCount}
                   </span>
                 )}
@@ -312,18 +312,18 @@ export const CartDrawer = ({ isOpen, onClose, cart, onUpdateQuantity, onRemove, 
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
             className="fixed top-0 right-0 w-full max-w-md h-full bg-brand-bg border-l border-brand-border z-[101] flex flex-col shadow-2xl"
           >
-            <div className="p-8 border-b border-brand-border flex justify-between items-center">
-              <h2 className="font-display text-2xl font-black tracking-tighter uppercase">
+            <div className="p-6 md:p-8 border-b border-brand-border flex justify-between items-center bg-brand-bg/50 backdrop-blur-md sticky top-0 z-10">
+              <h2 className="font-display text-xl md:text-2xl font-black tracking-tighter uppercase">
                 {step === 'cart' && 'Your Bag'}
                 {step === 'payment' && 'Secure Checkout'}
                 {step === 'success' && 'Acquisition Complete'}
               </h2>
               <button onClick={onClose} className="p-2 hover:rotate-90 transition-transform duration-500">
-                <X size={24} />
+                <X size={20} className="md:w-6 md:h-6" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-8 custom-scrollbar">
+            <div className="flex-1 overflow-y-auto p-6 md:p-8 custom-scrollbar">
               <AnimatePresence mode="wait">
                 {step === 'cart' && (
                   <motion.div 
@@ -331,39 +331,39 @@ export const CartDrawer = ({ isOpen, onClose, cart, onUpdateQuantity, onRemove, 
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
-                    className="space-y-8"
+                    className="space-y-6 md:space-y-8"
                   >
                     {cart.length === 0 ? (
                       <div className="h-full py-20 flex flex-col items-center justify-center text-center space-y-6">
-                        <ShoppingBag size={48} className="opacity-10" />
-                        <p className="font-mono text-xs uppercase tracking-widest opacity-40">Your bag is empty</p>
-                        <button onClick={onClose} className="btn-outline text-[10px]">Start Shopping</button>
+                        <ShoppingBag size={40} className="opacity-10 md:w-12 md:h-12" />
+                        <p className="font-mono text-[9px] md:text-xs uppercase tracking-widest opacity-40">Your bag is empty</p>
+                        <button onClick={onClose} className="btn-outline text-[9px] md:text-[10px]">Start Shopping</button>
                       </div>
                     ) : (
                       <>
-                        <div className="space-y-8">
+                        <div className="space-y-6 md:space-y-8">
                           {cart.map((item) => (
-                            <div key={item.product.id} className="flex gap-6 group">
-                              <div className="w-24 aspect-[3/4] bg-brand-accent overflow-hidden border border-brand-border">
+                            <div key={item.product.id} className="flex gap-4 md:gap-6 group">
+                              <div className="w-20 md:w-24 aspect-[3/4] bg-brand-accent overflow-hidden border border-brand-border shrink-0">
                                 <img src={item.product.images[0]} alt={item.product.name} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                               </div>
-                              <div className="flex-1 flex flex-col justify-between py-1">
+                              <div className="flex-1 flex flex-col justify-between py-0.5">
                                 <div>
-                                  <div className="flex justify-between items-start mb-1">
-                                    <h3 className="font-display text-sm font-bold uppercase tracking-tight">{item.product.name}</h3>
-                                    <button onClick={() => onRemove(item.product.id)} className="opacity-0 group-hover:opacity-40 hover:!opacity-100 transition-opacity">
-                                      <Trash2 size={14} />
+                                  <div className="flex justify-between items-start mb-0.5">
+                                    <h3 className="font-display text-xs md:text-sm font-bold uppercase tracking-tight">{item.product.name}</h3>
+                                    <button onClick={() => onRemove(item.product.id)} className="opacity-40 md:opacity-0 md:group-hover:opacity-40 hover:!opacity-100 transition-opacity p-1">
+                                      <Trash2 size={12} className="md:w-3.5 md:h-3.5" />
                                     </button>
                                   </div>
-                                  <p className="font-mono text-[9px] text-brand-muted uppercase tracking-widest">{item.product.category}</p>
+                                  <p className="font-mono text-[8px] md:text-[9px] text-brand-muted uppercase tracking-widest">{item.product.category}</p>
                                 </div>
                                 <div className="flex justify-between items-end">
                                   <div className="flex items-center border border-brand-border">
-                                    <button onClick={() => onUpdateQuantity(item.product.id, -1)} className="p-1.5 hover:bg-white/5 transition-colors"><Minus size={12} /></button>
-                                    <span className="w-8 text-center font-mono text-[10px]">{item.quantity}</span>
-                                    <button onClick={() => onUpdateQuantity(item.product.id, 1)} className="p-1.5 hover:bg-white/5 transition-colors"><Plus size={12} /></button>
+                                    <button onClick={() => onUpdateQuantity(item.product.id, -1)} className="p-1 md:p-1.5 hover:bg-white/5 transition-colors"><Minus size={10} className="md:w-3 md:h-3" /></button>
+                                    <span className="w-6 md:w-8 text-center font-mono text-[9px] md:text-[10px]">{item.quantity}</span>
+                                    <button onClick={() => onUpdateQuantity(item.product.id, 1)} className="p-1 md:p-1.5 hover:bg-white/5 transition-colors"><Plus size={10} className="md:w-3 md:h-3" /></button>
                                   </div>
-                                  <span className="font-display text-sm">€{item.product.price * item.quantity}</span>
+                                  <span className="font-display text-xs md:text-sm">€{item.product.price * item.quantity}</span>
                                 </div>
                               </div>
                             </div>
@@ -516,20 +516,20 @@ export const CartDrawer = ({ isOpen, onClose, cart, onUpdateQuantity, onRemove, 
 };
 
 export const SectionHeader = ({ title, subtitle, number }: { title: string, subtitle?: string, number?: string }) => (
-  <div className="mb-12 relative">
+  <div className="mb-8 md:mb-12 relative">
     {number && (
-      <span className="absolute -top-8 left-0 font-display text-6xl font-black opacity-[0.04] select-none pointer-events-none">
+      <span className="absolute -top-4 md:-top-8 left-0 font-display text-4xl md:text-6xl font-black opacity-[0.04] select-none pointer-events-none">
         {number}
       </span>
     )}
     <div className="relative z-10">
-      <h2 className="text-3xl md:text-5xl lg:text-7xl xl:text-[5rem] font-black tracking-tighter uppercase leading-[0.8] mb-4">
+      <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-7xl xl:text-[5rem] font-black tracking-tighter uppercase leading-[0.9] md:leading-[0.8] mb-3 md:mb-4">
         {title}
       </h2>
       {subtitle && (
-        <div className="flex items-center gap-4">
-          <div className="w-8 h-[1px] bg-brand-ink/40" />
-          <p className="font-serif italic text-base text-brand-muted lowercase opacity-80">
+        <div className="flex items-center gap-3 md:gap-4">
+          <div className="w-6 md:w-8 h-[1px] bg-brand-ink/40" />
+          <p className="font-serif italic text-sm md:text-base text-brand-muted lowercase opacity-80">
             {subtitle}
           </p>
         </div>
@@ -539,14 +539,17 @@ export const SectionHeader = ({ title, subtitle, number }: { title: string, subt
 );
 
 export const Footer = () => (
-  <footer className="bg-brand-bg border-t border-brand-border pt-24 pb-10 relative overflow-hidden">
-    <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-ink/10 to-transparent" />
-    <div className="container mx-auto px-6">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-24">
-        <div className="col-span-1 md:col-span-2 space-y-10">
-          <h2 className="text-4xl tracking-tighter font-black uppercase italic font-serif">Objects</h2>
-          <p className="text-brand-muted max-w-sm font-serif text-base leading-relaxed italic">
-            "A silent presence in the modern world. Forged through patience and absolute discretion."
+  <footer className="bg-brand-bg border-t border-brand-border py-16 md:py-32 relative overflow-hidden">
+    <div className="container mx-auto px-4 md:px-6 max-w-7xl">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-16 lg:gap-24 mb-20 md:mb-32">
+        <div className="lg:col-span-2 space-y-8 md:space-y-12">
+          <h3 className="text-3xl md:text-5xl font-black tracking-tighter uppercase leading-[0.85] md:leading-[0.8]">
+            THE ATELIER <br />
+            IS ALWAYS <br />
+            <span className="italic font-light text-brand-muted">OPEN.</span>
+          </h3>
+          <p className="font-serif italic text-lg md:text-xl opacity-60 max-w-md leading-relaxed">
+            "We do not send newsletters. We send invitations to observe the evolution of matter."
           </p>
           <form className="flex gap-4 max-w-md group relative">
             <input
@@ -558,27 +561,29 @@ export const Footer = () => (
           </form>
         </div>
 
-        <div>
-          <h4 className="font-mono text-[9px] uppercase tracking-[0.4em] text-brand-muted mb-8">Navigation</h4>
-          <ul className="flex flex-col gap-4">
-            {['Catalog', 'Collections', 'Atelier', 'Method'].map(item => (
-              <li key={item}><a href="#" className="nav-link">{item}</a></li>
-            ))}
-          </ul>
-        </div>
+        <div className="grid grid-cols-2 gap-8 sm:gap-12 lg:contents">
+          <div>
+            <h4 className="font-mono text-[9px] uppercase tracking-[0.4em] text-brand-muted mb-6 md:mb-8">Navigation</h4>
+            <ul className="flex flex-col gap-3 md:gap-4">
+              {['Catalog', 'Collections', 'Atelier', 'Method'].map(item => (
+                <li key={item}><a href="#" className="nav-link text-[10px] md:text-xs">{item}</a></li>
+              ))}
+            </ul>
+          </div>
 
-        <div>
-          <h4 className="font-mono text-[9px] uppercase tracking-[0.4em] text-brand-muted mb-8">Information</h4>
-          <ul className="flex flex-col gap-4">
-            {['Shipping', 'Returns', 'Privacy', 'Terms'].map(item => (
-              <li key={item}><a href="#" className="nav-link">{item}</a></li>
-            ))}
-          </ul>
+          <div>
+            <h4 className="font-mono text-[9px] uppercase tracking-[0.4em] text-brand-muted mb-6 md:mb-8">Information</h4>
+            <ul className="flex flex-col gap-3 md:gap-4">
+              {['Shipping', 'Returns', 'Privacy', 'Terms'].map(item => (
+                <li key={item}><a href="#" className="nav-link text-[10px] md:text-xs">{item}</a></li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 
       <div className="relative flex flex-col md:flex-row justify-between items-center md:items-end gap-10 border-t border-brand-border pt-12 overflow-hidden">
-        <div className="font-display text-[15vw] md:text-[10rem] leading-none tracking-tighter opacity-[0.05] select-none font-black pointer-events-none absolute left-0 -bottom-4 md:static">
+        <div className="font-display text-[20vw] md:text-[10rem] leading-none tracking-tighter opacity-[0.05] select-none font-black pointer-events-none absolute left-1/2 -translate-x-1/2 -bottom-4 md:static md:translate-x-0">
           OBJECTS
         </div>
         <div className="flex flex-col items-center md:items-end gap-5 w-full md:w-auto relative z-10">
@@ -601,7 +606,7 @@ export const ProductCard: React.FC<{ product: Product, onAddToCart: (p: Product)
     className="group"
     onClick={onClick}
   >
-    <div className="relative aspect-[3/4] overflow-hidden bg-brand-accent mb-8 border border-brand-border/50">
+    <div className="relative aspect-[3/4] overflow-hidden bg-brand-accent mb-6 md:mb-8 border border-brand-border/50">
       <motion.img
         src={product.images[0]}
         alt={product.name}
@@ -610,35 +615,36 @@ export const ProductCard: React.FC<{ product: Product, onAddToCart: (p: Product)
       />
       <div className="absolute inset-0 bg-brand-bg/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
       
-      <div className="absolute top-6 left-6 flex flex-col gap-2">
-        <span className="font-mono text-[8px] uppercase tracking-[0.3em] bg-brand-bg/80 backdrop-blur-md px-3 py-1.5 border border-white/5 self-start">
+      <div className="absolute top-4 md:top-6 left-4 md:left-6 flex flex-col gap-2">
+        <span className="font-mono text-[7px] md:text-[8px] uppercase tracking-[0.3em] bg-brand-bg/80 backdrop-blur-md px-2 md:px-3 py-1 md:py-1.5 border border-white/5 self-start">
           {product.category}
         </span>
         {product.availability === 'Limited' && (
-          <span className="font-mono text-[8px] uppercase tracking-[0.3em] bg-red-500/10 text-red-400 backdrop-blur-md px-3 py-1.5 border border-red-500/20 self-start">
+          <span className="font-mono text-[7px] md:text-[8px] uppercase tracking-[0.3em] bg-red-500/10 text-red-400 backdrop-blur-md px-2 md:px-3 py-1 md:py-1.5 border border-red-500/20 self-start">
             Limited
           </span>
         )}
       </div>
 
-      <div className="absolute bottom-0 left-0 w-full p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-out">
+      {/* Mobile-friendly Add to Bag */}
+      <div className="absolute bottom-0 left-0 w-full p-4 md:p-6 md:translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-out">
         <button
           onClick={(e) => { e.stopPropagation(); onAddToCart(product); }}
-          className="w-full py-5 bg-brand-ink text-brand-bg font-display text-[10px] uppercase tracking-[0.3em] hover:italic transition-all duration-500 shadow-2xl"
+          className="w-full py-4 md:py-5 bg-brand-ink text-brand-bg font-display text-[9px] md:text-[10px] uppercase tracking-[0.3em] hover:italic transition-all duration-500 shadow-2xl"
         >
           Add to Bag
         </button>
       </div>
     </div>
     
-    <div className="space-y-2">
-      <div className="flex justify-between items-baseline">
-        <h3 className="text-xl font-display font-black tracking-tighter uppercase group-hover:italic transition-all duration-500">{product.name}</h3>
-        <span className="font-serif italic text-lg opacity-60">€{product.price}</span>
+    <div className="space-y-1 md:space-y-2">
+      <div className="flex justify-between items-baseline gap-2">
+        <h3 className="text-lg md:text-xl font-display font-black tracking-tighter uppercase group-hover:italic transition-all duration-500 truncate">{product.name}</h3>
+        <span className="font-serif italic text-base md:text-lg opacity-60 shrink-0">€{product.price}</span>
       </div>
       <div className="flex items-center gap-3">
-        <div className="h-[1px] w-6 bg-brand-border group-hover:w-10 transition-all duration-500" />
-        <p className="font-mono text-[7px] text-brand-muted uppercase tracking-[0.2em]">{product.collection}</p>
+        <div className="h-[1px] w-4 md:w-6 bg-brand-border group-hover:w-10 transition-all duration-500" />
+        <p className="font-mono text-[6px] md:text-[7px] text-brand-muted uppercase tracking-[0.2em]">{product.collection}</p>
       </div>
     </div>
   </motion.div>

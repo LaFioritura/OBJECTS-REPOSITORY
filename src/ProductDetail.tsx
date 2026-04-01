@@ -19,25 +19,25 @@ export const ProductDetailPage = ({ product, onAddToCart, onBack }: { product: P
           <span className="font-mono text-[10px] tracking-widest uppercase">BACK TO COLLECTION</span>
         </button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-16 lg:gap-24">
           {/* Image Gallery */}
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-7 space-y-6 md:space-y-12">
             {product.images.map((img, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="aspect-[4/5] overflow-hidden bg-brand-ink group relative border border-brand-border"
+                className="aspect-[4/5] overflow-hidden bg-brand-ink group relative border border-brand-border/30"
               >
                 <img 
                   src={img} 
                   alt={`${product.name} ${idx}`} 
-                  className="w-full h-full object-cover brightness-[0.8] group-hover:brightness-100 group-hover:scale-105 transition-all duration-1000 ease-out" 
+                  className="w-full h-full object-cover brightness-[0.85] group-hover:brightness-100 group-hover:scale-105 transition-all duration-1000 ease-out" 
                   referrerPolicy="no-referrer" 
                 />
                 <div className="absolute inset-0 bg-brand-ink/5 group-hover:bg-transparent transition-colors" />
-                <div className="absolute bottom-8 left-8 font-mono text-[8px] tracking-[0.5em] opacity-0 group-hover:opacity-40 transition-opacity">
+                <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 font-mono text-[7px] md:text-[9px] tracking-[0.6em] opacity-0 group-hover:opacity-40 transition-opacity uppercase">
                   REFERENCE_0{idx + 1} // {product.id}
                 </div>
               </motion.div>
@@ -46,21 +46,22 @@ export const ProductDetailPage = ({ product, onAddToCart, onBack }: { product: P
 
           {/* Product Info */}
           <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-32 space-y-12 md:space-y-16 mt-8 lg:mt-0">
+            <div className="lg:sticky lg:top-32 space-y-12 md:space-y-20 mt-12 lg:mt-0">
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
               >
-                <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter mb-4 leading-none">
+                <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter mb-6 leading-[0.8] uppercase">
                   <GlitchText text={product.name} />
                 </h1>
-                <p className="font-mono text-[8px] text-brand-muted uppercase tracking-[0.5em] mb-10">
+                <p className="font-mono text-[8px] md:text-[10px] text-brand-muted uppercase tracking-[0.5em] mb-12 flex items-center gap-4">
+                  <span className="w-8 h-[1px] bg-brand-border" />
                   {product.category} // {product.collection} // {product.sku}
                 </p>
-                <p className="text-xl md:text-2xl font-serif italic leading-tight text-brand-muted mb-10">
+                <p className="text-2xl md:text-3xl lg:text-4xl font-serif italic leading-tight text-brand-muted mb-12 max-w-lg">
                   {product.description}
                 </p>
-                <div className="text-4xl font-black tracking-tighter">€{product.price}</div>
+                <div className="text-5xl md:text-6xl font-black tracking-tighter">€{product.price}</div>
               </motion.div>
 
               <div className="space-y-12">

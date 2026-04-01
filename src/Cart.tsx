@@ -46,18 +46,18 @@ export const CartPage = ({ cart, onRemoveFromCart, onClearCart, onBack }: { cart
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="py-48 text-center border-y border-brand-border"
+            className="py-24 md:py-48 text-center border-y border-brand-border"
           >
-            <ShoppingBag size={80} strokeWidth={0.5} className="mx-auto mb-12 opacity-10 animate-pulse" />
-            <p className="text-4xl font-light italic text-brand-muted mb-16 tracking-tight">The cart is empty. No objects selected.</p>
-            <button onClick={onBack} className="btn-primary px-16 py-6 text-lg group relative overflow-hidden">
+            <ShoppingBag size={60} md:size={80} strokeWidth={0.5} className="mx-auto mb-8 md:mb-12 opacity-10 animate-pulse" />
+            <p className="text-2xl md:text-4xl font-light italic text-brand-muted mb-12 md:mb-16 tracking-tight px-4">The cart is empty. No objects selected.</p>
+            <button onClick={onBack} className="btn-primary px-10 md:px-16 py-4 md:py-6 text-base md:text-lg group relative overflow-hidden rounded-full">
               <span className="relative z-10 group-hover:italic transition-all">BROWSE COLLECTION</span>
               <div className="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
             </button>
           </motion.div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-24">
-            <div className="lg:col-span-8 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-24">
+            <div className="lg:col-span-8 space-y-8 md:space-y-12">
               <AnimatePresence mode="popLayout">
                 {cart.map((item, idx) => (
                   <motion.div
@@ -66,9 +66,9 @@ export const CartPage = ({ cart, onRemoveFromCart, onClearCart, onBack }: { cart
                     initial={{ opacity: 0, x: -40 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 40 }}
-                    className="flex flex-col md:flex-row gap-8 md:gap-12 p-6 md:p-12 border border-brand-border hover:border-brand-ink transition-all duration-500 group relative bg-brand-accent/5"
+                    className="flex flex-col sm:flex-row gap-6 md:gap-12 p-6 md:p-12 border border-brand-border hover:border-brand-ink transition-all duration-500 group relative bg-brand-accent/5"
                   >
-                    <div className="w-full md:w-48 aspect-[3/4] bg-brand-ink overflow-hidden flex-shrink-0 relative">
+                    <div className="w-full sm:w-40 md:w-48 aspect-[3/4] bg-brand-ink overflow-hidden flex-shrink-0 relative">
                       <img 
                         src={item.product.images[0]} 
                         alt={item.product.name} 
@@ -77,25 +77,25 @@ export const CartPage = ({ cart, onRemoveFromCart, onClearCart, onBack }: { cart
                       />
                       <div className="absolute inset-0 bg-brand-bg/20 group-hover:bg-transparent transition-colors" />
                     </div>
-                    <div className="flex-grow flex flex-col justify-between py-2">
+                    <div className="flex-grow flex flex-col justify-between py-1">
                       <div>
-                        <div className="flex flex-col sm:flex-row justify-between items-start mb-6 gap-4">
-                          <h3 className="text-3xl md:text-5xl font-black tracking-tighter group-hover:italic transition-all">{item.product.name}</h3>
-                          <span className="text-2xl md:text-3xl font-bold tracking-tighter">€{item.product.price * item.quantity}</span>
+                        <div className="flex justify-between items-start mb-4 md:mb-6 gap-4">
+                          <h3 className="text-2xl md:text-5xl font-black tracking-tighter group-hover:italic transition-all uppercase">{item.product.name}</h3>
+                          <span className="text-xl md:text-3xl font-bold tracking-tighter">€{item.product.price * item.quantity}</span>
                         </div>
-                        <p className="font-mono text-[9px] text-brand-muted uppercase tracking-[0.5em] mb-8 flex flex-wrap items-center gap-4">
-                          {item.product.category} <span className="w-4 h-[1px] bg-brand-border" /> {item.product.collection} <span className="w-4 h-[1px] bg-brand-border" /> QTY: {item.quantity}
+                        <p className="font-mono text-[8px] md:text-[9px] text-brand-muted uppercase tracking-[0.4em] mb-6 md:mb-8 flex flex-wrap items-center gap-3 md:gap-4">
+                          {item.product.category} <span className="w-3 md:w-4 h-[1px] bg-brand-border" /> {item.product.collection} <span className="w-3 md:w-4 h-[1px] bg-brand-border" /> QTY: {item.quantity}
                         </p>
-                        <p className="text-base md:text-lg text-brand-muted font-light leading-relaxed max-w-xl italic opacity-80">{item.product.description}</p>
+                        <p className="text-sm md:text-lg text-brand-muted font-light leading-relaxed max-w-xl italic opacity-80 line-clamp-3 md:line-clamp-none">{item.product.description}</p>
                       </div>
-                      <div className="flex justify-between items-center mt-12">
-                        <span className="font-mono text-[8px] opacity-20 uppercase tracking-[0.5em]">REF_{item.product.sku}</span>
+                      <div className="flex justify-between items-center mt-8 md:mt-12">
+                        <span className="font-mono text-[7px] md:text-[8px] opacity-20 uppercase tracking-[0.5em]">REF_{item.product.sku}</span>
                         <button 
                           onClick={() => onRemoveFromCart(idx)}
                           className="flex items-center gap-3 text-red-500/40 hover:text-red-500 transition-all group/btn"
                         >
-                          <Trash2 size={16} strokeWidth={1} />
-                          <span className="font-mono text-[10px] tracking-[0.3em] uppercase opacity-0 group-hover/btn:opacity-100 transition-all -translate-x-4 group-hover/btn:translate-x-0">REMOVE</span>
+                          <Trash2 size={14} md:size={16} strokeWidth={1} />
+                          <span className="font-mono text-[9px] md:text-[10px] tracking-[0.3em] uppercase opacity-0 group-hover/btn:opacity-100 transition-all -translate-x-4 group-hover/btn:translate-x-0">REMOVE</span>
                         </button>
                       </div>
                     </div>
