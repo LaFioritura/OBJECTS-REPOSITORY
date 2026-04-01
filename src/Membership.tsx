@@ -43,7 +43,7 @@ export const MembershipPage = () => {
         number="05" 
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 md:gap-8 mb-24 sm:mb-64">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6 md:gap-8 mb-24 sm:mb-64">
         {TIERS.map((tier, index) => (
           <motion.div
             key={tier.id}
@@ -51,19 +51,19 @@ export const MembershipPage = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1 }}
-            className={`glass-panel p-8 md:p-10 flex flex-col group relative overflow-hidden min-h-[450px] lg:min-h-[500px] border-brand-border/20 hover:border-brand-ink/60 transition-all duration-700 hover:shadow-[0_0_50px_rgba(0,0,0,0.05)]`}
+            className={`glass-panel p-8 md:p-10 flex flex-col group relative overflow-hidden min-h-[500px] sm:min-h-[550px] md:min-h-[600px] border-brand-border/20 hover:border-brand-ink/60 transition-all duration-700 hover:shadow-[0_0_50px_rgba(0,0,0,0.05)]`}
           >
             <div className={`absolute inset-0 ${tier.color} opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />
             
-            <div className="relative z-10 space-y-6 md:space-y-8 flex-1">
+            <div className="relative z-10 space-y-6 md:space-y-8">
               <div className="space-y-2 md:space-y-3">
                 <span className="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.4em] opacity-40">{tier.points} Points</span>
                 <h3 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter uppercase italic font-serif leading-none">{tier.id}</h3>
               </div>
-              <p className="font-serif italic text-sm md:text-base opacity-60 leading-relaxed">{tier.description}</p>
+              <p className="font-serif italic text-sm md:text-base opacity-60 leading-relaxed min-h-[3em]">{tier.description}</p>
             </div>
 
-            <div className="relative z-10 space-y-8 md:space-y-10 mt-12">
+            <div className="relative z-10 space-y-8 md:space-y-10 mt-auto pt-12">
               <ul className="space-y-4 md:space-y-5">
                 {tier.benefits.map((benefit, i) => (
                   <li key={i} className="flex items-center gap-3 md:gap-4">

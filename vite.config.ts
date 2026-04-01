@@ -12,6 +12,9 @@ export default defineConfig(({mode}) => {
     root: '.',
     base: "/",
     plugins: [react()],
+    define: {
+      'process.env.NODE_ENV': JSON.stringify(mode),
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),
