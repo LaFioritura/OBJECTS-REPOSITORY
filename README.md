@@ -4,7 +4,7 @@ Progetto Vite + React + TypeScript pronto per GitHub Pages.
 
 
 
-## 🛠️ COSA È STATO RISOLTO
+##
 - **MIME Type Error**: Risolto impostando `base: "./"` in `vite.config.ts`. Questo rende i percorsi relativi e universali.
 - **Schermata Bianca**: Risolto correggendo i percorsi della favicon e degli script in `index.html`.
 - **Rimozione AI**: Ho rimosso completamente la funzione "Atelier Intelligence" come richiesto, rendendo l'app più leggera e focalizzata sugli oggetti.
